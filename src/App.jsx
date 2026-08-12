@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const navItems = ['Home', 'Solutions', 'Products', 'Why Kassa', 'About Us', 'Clients', 'Contact'];
 const featureCards = [
   { title: 'Track', description: 'Know the location and movement of every vehicle in real time.' },
@@ -14,8 +16,14 @@ const solutions = [
 ];
 
 function App() {
+  const [theme, setTheme] = useState('dark');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  const toggleMobileMenu = () => setMobileOpen((current) => !current);
+
   return (
-    <div className="page-shell">
+    <div className={`page-shell ${theme}`}>
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark">K</span>
@@ -25,13 +33,20 @@ function App() {
           </div>
         </div>
 
-        <nav className="nav-links">
+        <button className="mobile-menu-toggle" onClick={toggleMobileMenu} aria-label="Toggle menu">
+          {mobileOpen ? 'Close' : 'Menu'}
+        </button>
+
+        <nav className={`nav-links ${mobileOpen ? 'open' : ''}`}>
           {navItems.map((item) => (
             <a key={item} href="#">{item}</a>
           ))}
         </nav>
 
         <div className="top-actions">
+          <button className="theme-switch" onClick={toggleTheme}>
+            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+          </button>
           <button className="btn-outline">Client Login</button>
           <button className="btn-primary">Request a Demo</button>
         </div>
@@ -42,7 +57,7 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow">SMART FLEET MANAGEMENT • GPS TRACKING • VEHICLE SAFETY</div>
             <h1>Know Where Your Fleet Is. Know What It’s Doing.</h1>
-            <p>Manage your vehicles, monitor driver behavior, control speed, reduce operational costs and keep your fleet moving — all from one powerful platform.</p>
+            <p>Manage vehicles, monitor driver behavior, control speed, reduce operational costs, and keep your fleet moving — all from one powerful platform.</p>
             <div className="hero-actions">
               <button className="btn-primary">Request a Demo</button>
               <button className="btn-secondary">Explore Solutions</button>
@@ -65,14 +80,24 @@ function App() {
 
           <div className="hero-visual">
             <div className="dashboard-card">
-              <div className="dashboard-header">
-                <span>Total Vehicles</span>
-                <strong>125</strong>
-                <span className="dashboard-pill active">Active <strong>98</strong></span>
-                <span className="dashboard-pill idle">Idle <strong>20</strong></span>
-                <span className="dashboard-pill alert">Alerts <strong>7</strong></span>
+              <div className="dashboard-top">
+                <div>
+                  <span className="small-label">Total Vehicles</span>
+                  <strong>125</strong>
+                </div>
+                <div className="dashboard-pill-group">
+                  <span className="dashboard-pill active">Active 98</span>
+                  <span className="dashboard-pill idle">Idle 20</span>
+                  <span className="dashboard-pill alert">Alerts 7</span>
+                </div>
               </div>
-              <div className="map-panel">Map preview with vehicle markers</div>
+              <div className="map-panel">
+                <div className="map-header">
+                  <div>Live Tracking</div>
+                  <div className="status-badge">Online</div>
+                </div>
+                <div className="map-placeholder">Map preview with vehicle markers</div>
+              </div>
               <div className="dashboard-footer">
                 <div>
                   <span>Speed Alert</span>
@@ -94,12 +119,12 @@ function App() {
         <section className="trusted-section">
           <p>Trusted by organizations across Ethiopia</p>
           <div className="trusted-logos">
-            <span>World Health Org</span>
+            <span>World Health Organization</span>
             <span>Addis Ababa University</span>
             <span>Jhpiego</span>
             <span>The Carter Center</span>
-            <span>Horizon</span>
-            <span>Electro Power</span>
+            <span>Horizon Addis Tyre</span>
+            <span>Ethiopian Electric Power</span>
             <span>Habesha Cement</span>
           </div>
         </section>
@@ -109,13 +134,63 @@ function App() {
             <h2>Managing a fleet shouldn’t mean guessing.</h2>
             <div className="overview-items">
               <div>Where are your vehicles?</div>
+              <div>Which vehicles are active?</div>
               <div>Are drivers exceeding the speed limit?</div>
+              <div>What happened during the last trip?</div>
               <div>How much fuel is being consumed?</div>
+              <div>How can you reduce operational costs?</div>
             </div>
           </div>
-          <div className="overview-card accent">
-            <h2>Kassa gives you the answers.</h2>
-            <div className="overview-items">
+
+          <div className="feature-panel">
+            {featureCards.map((feature) => (
+              <div className="feature-card" key={feature.title}>
+                <div className="feature-marker" />
+                <div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="platform-section">
+          <div className="platform-visual">
+            <div className="mock-dashboard">
+              <div className="mock-title">Your entire fleet. One powerful platform.</div>
+              <div className="mock-map" />
+              <div className="mock-details">
+                <div className="mock-row">
+                  <div>
+                    <span>Distance Today</span>
+                    <strong>320 km</strong>
+                  </div>
+                  <div>
+                    <span>Fuel Used</span>
+                    <strong>45 L</strong>
+                  </div>
+                </div>
+                <div className="mock-row">
+                  <div>
+                    <span>Avg Speed</span>
+                    <strong>52 km/h</strong>
+                  </div>
+                  <div>
+                    <span>Total Trips</span>
+                    <strong>18</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="platform-features">
+            <div className="platform-copy">
+              <h2>Your entire fleet. One powerful platform.</h2>
+              <p>Monitor your vehicles, analyze activity, and manage your fleet from anywhere with real-time visibility and easy-to-read reports.</p>
+            </div>
+            <div className="platform-list">
               <div>Live vehicle tracking</div>
               <div>Trip history & playback</div>
               <div>Geofencing</div>
